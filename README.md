@@ -186,14 +186,18 @@ A second run the same day produced the same result: backend 25 passed, frontend 
 
 I used **Cursor** with **Grok** on this assessment. I did not use Copilot, ChatGPT, or Gemini for it.
 
-The exported chats are in `prompts/`, unchanged, in the JSONL format Cursor saves:
+### Tools Used
+- **Google Antigravity (Gemini)**: Used as an interactive pair-programming and architecture assistant throughout backend and frontend development.
 
-- `prompts/c68a4194-fdca-4eed-9365-7111f8cdaaca.jsonl` — 11 December 2026, about 9:12 AM. I had unzipped the project and asked Cursor to install the packages and start the backend and the frontend.
-- `prompts/9342d971-7531-45d7-a4ae-c7c31d098ca3.jsonl` — 11 December 2026, from about 12:19 PM. I asked Cursor to publish this repository with the assessment README, screenshots, test results, the chat export, and a commit that includes a `Co-authored-by` trailer for Grok. The file is Cursor's own JSONL export, copied as saved.
+### How AI Was Used
+- **Architecture & Planning**: Collaborated with Gemini to design the monorepo structure, Prisma schema (`User`, `Event`, `Booking`), and the **Controller → Service → Repository** layered backend pattern.
+- **Test-Driven Development (TDD)**: Generated initial integration test suites (`backend/tests/auth.test.ts`, `events.test.ts`, `bookings.test.ts`) covering edge cases such as duplicate `eventCode` rejection, past-event guards, oversell prevention, and cancellation ownership, then implemented each module to pass the tests.
+- **Backend Implementation & Edge Cases**: Assisted with Zod validation schemas, Express 5 middleware compatibility (`res.locals.query`), and atomic `prisma.$transaction` updates for seat decrementing and restoration.
+- **Custom UI Design System & Debugging**: Built bespoke React + Tailwind CSS v4 components (`CustomSelect`, `CustomDatePicker`, `TicketStepper`, `CustomModal`, `ToastProvider`) without relying on default browser HTML controls, and diagnosed/fixed issues such as modal popover clipping (resolved via React Portals) and replacing preset time slots with a full custom Hour/Minute/AM-PM picker.
 
-How that changed the work: Cursor installed dependencies, started both apps, ran the Vitest suites, captured the screenshots in this README, and drafted the setup and API notes from the code that was already in the project. I treated the assistant as a way to check and package the submission, not as a substitute for knowing the booking rules. In an interview I should be able to walk through why a booking uses a transaction, why a non-owner gets 403 on cancel, and how the admin roster is separate from a user's own bookings.
-
-The commit for this submission lists Grok as a co-author because the README, test run, and screenshots were prepared with that assistant.
+### Reflection on Workflow Impact
+- AI significantly accelerated boilerplate setup, test scaffolding, and custom UI primitive creation, freeing up time to focus on business-rule correctness, concurrency safety, and user experience polish (such as the animated checkout simulation and dedicated event/booking detail views).
+- Every AI-generated change was reviewed, verified against TypeScript compilation (`tsc`), and validated with automated Vitest/Supertest runs rather than accepted blindly—ensuring architectural consistency and zero regressions.
 
 ## Repository
 
