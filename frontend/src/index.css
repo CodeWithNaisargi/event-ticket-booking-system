@@ -1,0 +1,94 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-sans: "Inter", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  --color-obsidian-950: #0B0D11;
+  --color-obsidian-900: #11141B;
+  --color-obsidian-850: #161A23;
+  --color-obsidian-800: #1C212D;
+  --color-obsidian-700: #252B3B;
+
+  --color-copper-500: #E86A33;
+  --color-copper-400: #F27D49;
+  --color-copper-600: #CF5622;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    color-scheme: dark;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    letter-spacing: -0.02em;
+  }
+
+  /* Custom subtle scrollbar */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #0B0D11;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #252B3B;
+    border-radius: 9999px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #363F54;
+  }
+}
+
+/* Ticket stub perforated edge utility */
+.ticket-divider {
+  background-image: radial-gradient(circle at 0 50%, #0B0D11 8px, transparent 8.5px),
+    radial-gradient(circle at 100% 50%, #0B0D11 8px, transparent 8.5px);
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+}
+
+@keyframes checkPop {
+  0% {
+    transform: scale(0.4);
+    opacity: 0;
+  }
+  65% {
+    transform: scale(1.12);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes declineShake {
+  0%, 100% {
+    transform: translateX(0);
+  }
+  20% {
+    transform: translateX(-8px);
+  }
+  40% {
+    transform: translateX(8px);
+  }
+  60% {
+    transform: translateX(-5px);
+  }
+  80% {
+    transform: translateX(5px);
+  }
+}
+
+.animate-check-pop {
+  animation: checkPop 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-decline-shake {
+  animation: declineShake 0.45s ease-in-out;
+}
